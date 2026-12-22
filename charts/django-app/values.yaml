@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: "232547853268.dkr.ecr.eu-north-1.amazonaws.com/lesson-8-9-ecr"
-  tag: "1-2ed932f"
+  tag: "2-6648d12"
   pullPolicy: IfNotPresent
 
 containerPort: 8000
