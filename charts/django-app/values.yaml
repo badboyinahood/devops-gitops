@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: "232547853268.dkr.ecr.eu-north-1.amazonaws.com/final-project-ecr"
-  tag: "3-cb441b9"
+  tag: "4-10e684a"
   pullPolicy: IfNotPresent
 
 containerPort: 8000
