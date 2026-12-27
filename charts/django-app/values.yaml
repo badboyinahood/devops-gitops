@@ -1,8 +1,8 @@
 replicaCount: 2
 
 image:
-  repository: "232547853268.dkr.ecr.eu-north-1.amazonaws.com/lesson-8-9-ecr"
-  tag: "2-6648d12"
+  repository: "232547853268.dkr.ecr.eu-north-1.amazonaws.com/final-project-ecr"
+  tag: "bootstrap"
   pullPolicy: IfNotPresent
 
 containerPort: 8000
@@ -14,9 +14,11 @@ service:
 
 config:
   DJANGO_DEBUG: "False"
-  DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
-  POSTGRES_DB: "django_db"
-  POSTGRES_USER: "django_user"
+  DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,django-app,django-app.django.svc.cluster.local"
+  POSTGRES_DB: "appdb"
+  POSTGRES_HOST: "rds-endpoint-placeholder"
+  POSTGRES_PORT: "5432"
+  POSTGRES_SSLMODE: "require"
 
 secret:
   existingSecret: django-app-secret
@@ -24,24 +26,13 @@ secret:
 resources:
   requests:
     cpu: 100m
-    memory: 128Mi
+    memory: 256Mi
   limits:
     cpu: 500m
-    memory: 256Mi
+    memory: 512Mi
 
 autoscaling:
   enabled: true
   minReplicas: 2
   maxReplicas: 6
   targetCPUUtilizationPercentage: 70
-
-postgres:
-  image: postgres:16
-  port: 5432
-  resources:
-    requests:
-      cpu: 100m
-      memory: 128Mi
-    limits:
-      cpu: 500m
-      memory: 512Mi
