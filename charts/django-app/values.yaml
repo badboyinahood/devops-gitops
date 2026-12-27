@@ -16,7 +16,7 @@ config:
   DJANGO_DEBUG: "False"
   DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,django-app,django-app.django.svc.cluster.local"
   POSTGRES_DB: "appdb"
-  POSTGRES_HOST: "rds-endpoint-placeholder"
+  POSTGRES_HOST: "final-project-db.c9wg6yksm26n.eu-north-1.rds.amazonaws.com"
   POSTGRES_PORT: "5432"
   POSTGRES_SSLMODE: "require"
 
